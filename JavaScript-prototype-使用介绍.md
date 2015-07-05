@@ -84,7 +84,8 @@ prototype
     }
 
 
-![](http://files.jb51.net/file_images/article/201308/201308290005542.png)
+![](https://github.com/flonly2008/reading-notes/blob/master/images/js-prototype/201308290005542.png)
+
 根据上图可以看出Person对象会自动获得prototyp属性，而prototype也是一个对象，会自动获得一个constructor属性，该属性正是指向Person对象。
 当调用构造函数创建一个实例的时候，实例内部将包含一个内部指针（很多浏览器这个指针名字为__proto__）指向构造函数的prototype，这个连接存在于实例和构造函数的prototype之间，而不是实例与构造函数之间。
 代码如下:
@@ -99,9 +100,13 @@ prototype
 
     var person1=new Person('Byron');
     var person2=new Person('Frank');
-image
+
+![](https://github.com/flonly2008/reading-notes/blob/master/images/js-prototype/201308290005543.png)
+
 Person的实例person1中包含了name属性，同时自动生成一个__proto__属性，该属性指向Person的prototype，可以访问到prototype内定义的printName方法，大概就是这个样子的
-image
+
+![](https://github.com/flonly2008/reading-notes/blob/master/images/js-prototype/201308290005544.png)
+
 写段程序测试一下看看prototype内属性、方法是能够共享
 代码如下:
 
