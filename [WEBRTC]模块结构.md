@@ -1,5 +1,5 @@
 ([原文地址](http://www.bubuko.com/infodetail-38126.html))
-本文在上篇的基础上介绍WebRTC视频部分的模块结构，以进一步了解其实现框架，只有了解了整体框架结构，对局部算法修改才能够胸有成竹。
+本文介绍WebRTC视频部分的模块结构
 
 一、对外接口
 
@@ -27,57 +27,38 @@
 三、设计模式
 
 WebRTC源码中存在许多类似的场景：
-
         Class CallbackA
-
         {
 
-        Virtual void Completed()=0;
-
+            Virtual void Completed()=0;
         }
 
         Class B
-
         {
+            Public:
 
-        Public:
+                B(CallbackA*pCallbackA):Callback_(pCallbackA){}
 
-                 B(CallbackA*pCallbackA):Callback_(pCallbackA){}
-
-                 Void Exec()
-
-        {
-
-            /**执行某些操作*/
-
-            Callback_->Completed();
-
-        }
-
+                Void Exec()
+                {
+                    /**执行某些操作*/
+                    Callback_->Completed();
+                }
         }
 
         Class A:public CallbackA
-
         {
-
-        Public:
-
+            Public:
                  Void DoThing()
-
-        {
-
+                {
                     m_pB = new B(this);
 
                     m_pB->Exec();
 
-               delete m_pB;
+                    delete m_pB;
+                }
 
+            Private:
+                B* m_pB;
         }
-
-        Private:
-
-                 B* m_pB;
-
-        }
-
 之所以使用这种方式，有两方面原因，一方面是层次划分的原因，CallbackA属于A类这一层的调用操作，但是它又必须在B类的某个方法后执行，所以使用回调。另外一方面为了可扩展，允许在现有的结构上实现更多功能。
